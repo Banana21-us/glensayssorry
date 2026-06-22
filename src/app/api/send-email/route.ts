@@ -5,8 +5,18 @@ export async function POST(req: Request) {
   try {
     const { message } = await req.json();
 
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+      console.error("Missing EMAIL_USER or EMAIL_PASS environment variables");
+      return NextResponse.json(
+        { error: "Email not configured on server" },
+        { status: 500 }
+      );
+    }
+
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: "smtp.gmail.com",
+      port: 587,
+      secure: false,
       auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS,
@@ -14,7 +24,7 @@ export async function POST(req: Request) {
     });
 
     await transporter.sendMail({
-      from: process.env.EMAIL_USER,
+      from: `"Dinner Invitation" <${process.env.EMAIL_USER}>`,
       to: "glenlozada0@gmail.com",
       subject: "🎉 Jodi Accepted the Dinner Invitation!",
       html: `
@@ -39,6 +49,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Email send error:", error);
-    return NextResponse.json({ error: "Failed to send email" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to send email", details: String(error) },
+      { status: 500 }
+    );
   }
 }
