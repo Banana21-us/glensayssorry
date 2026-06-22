@@ -11,15 +11,17 @@ export function DinnerInvitation() {
   const [accepted, setAccepted] = useState(false);
   const [sending, setSending] = useState(false);
   const [noCount, setNoCount] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const buttonAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     renderCanvas();
   }, []);
 
   const dodgeNo = useCallback(() => {
-    const maxX = 200;
-    const maxY = 150;
+    // Constrain dodge range to viewport so it doesn't fly off-screen on mobile
+    const vw = window.innerWidth;
+    const maxX = Math.min(120, vw * 0.3);
+    const maxY = Math.min(100, 80);
     const newX = (Math.random() - 0.5) * maxX * 2;
     const newY = (Math.random() - 0.5) * maxY * 2;
     setNoPos({ x: newX, y: newY });
@@ -57,7 +59,7 @@ export function DinnerInvitation() {
   };
 
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden">
+    <section id="home" className="safe-h-screen relative overflow-hidden">
       <AnimatePresence mode="wait">
         {!accepted ? (
           <motion.div
@@ -65,32 +67,33 @@ export function DinnerInvitation() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 text-center"
+            className="safe-h-screen relative z-10 flex flex-col items-center px-3 pt-safe-top pb-safe-bottom text-center sm:px-4 sm:justify-center"
+            style={{ overflowY: "auto", WebkitOverflowScrolling: "touch" }}
           >
-            {/* Floating hearts decoration */}
+            {/* Floating hearts decoration - hidden on very small screens */}
             <motion.div
-              className="absolute top-10 left-10 text-pink-400/30"
+              className="absolute top-10 left-4 text-pink-400/30 hidden sm:block"
               animate={{ y: [-10, 10, -10], rotate: [0, 10, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity }}
             >
               <Heart className="h-8 w-8 fill-current" />
             </motion.div>
             <motion.div
-              className="absolute top-20 right-16 text-rose-400/30"
+              className="absolute top-20 right-4 text-rose-400/30 hidden sm:block"
               animate={{ y: [10, -10, 10], rotate: [0, -10, 10, 0] }}
               transition={{ duration: 5, repeat: Infinity }}
             >
               <Heart className="h-6 w-6 fill-current" />
             </motion.div>
             <motion.div
-              className="absolute bottom-32 left-20 text-pink-300/20"
+              className="absolute bottom-32 left-6 text-pink-300/20 hidden sm:block"
               animate={{ y: [-15, 15, -15] }}
               transition={{ duration: 6, repeat: Infinity }}
             >
               <Sparkles className="h-10 w-10" />
             </motion.div>
             <motion.div
-              className="absolute bottom-40 right-10 text-rose-300/20"
+              className="absolute bottom-40 right-4 text-rose-300/20 hidden sm:block"
               animate={{ y: [15, -15, 15] }}
               transition={{ duration: 3.5, repeat: Infinity }}
             >
@@ -102,12 +105,12 @@ export function DinnerInvitation() {
               initial={{ y: -20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="mb-6 mt-10 sm:justify-center md:mb-4 md:mt-20"
+              className="mb-4 mt-6 sm:mb-6 sm:mt-10 md:mb-4 md:mt-20"
             >
-              <div className="relative flex items-center gap-2 whitespace-nowrap rounded-full border border-pink-200/50 bg-pink-50/80 px-4 py-1.5 text-xs leading-6 text-pink-600 backdrop-blur-sm dark:border-pink-800/50 dark:bg-pink-950/50 dark:text-pink-300">
-                <Heart className="h-3.5 w-3.5 fill-current" />
-                You&apos;re Invited to Something Special
-                <Sparkles className="h-3.5 w-3.5" />
+              <div className="relative flex items-center gap-1.5 rounded-full border border-pink-200/50 bg-pink-50/80 px-3 py-1 text-[10px] leading-6 text-pink-600 backdrop-blur-sm sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs dark:border-pink-800/50 dark:bg-pink-950/50 dark:text-pink-300">
+                <Heart className="h-3 w-3 flex-shrink-0 fill-current sm:h-3.5 sm:w-3.5" />
+                <span className="whitespace-nowrap">You&apos;re Invited to Something Special</span>
+                <Sparkles className="h-3 w-3 flex-shrink-0 sm:h-3.5 sm:w-3.5" />
               </div>
             </motion.div>
 
@@ -116,25 +119,25 @@ export function DinnerInvitation() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.4, type: "spring", stiffness: 100 }}
-              className="mb-10 mt-4 md:mt-6"
+              className="mb-6 mt-2 w-full max-w-3xl sm:mb-10 sm:mt-4 md:mt-6"
             >
-              <div className="px-2">
-                <div className="relative mx-auto h-full max-w-3xl rounded-2xl border border-pink-200/60 bg-white/80 p-8 shadow-2xl shadow-pink-100/50 backdrop-blur-md dark:border-pink-800/40 dark:bg-gray-950/80 dark:shadow-pink-900/20 md:px-16 md:py-16">
+              <div className="px-1 sm:px-2">
+                <div className="relative mx-auto h-full rounded-2xl border border-pink-200/60 bg-white/80 p-5 shadow-2xl shadow-pink-100/50 backdrop-blur-md sm:p-8 md:px-16 md:py-16 dark:border-pink-800/40 dark:bg-gray-950/80 dark:shadow-pink-900/20">
                   {/* Corner decorations */}
-                  <Heart className="absolute -left-3 -top-3 h-6 w-6 fill-pink-400 text-pink-400" />
-                  <Heart className="absolute -bottom-3 -left-3 h-6 w-6 fill-pink-400 text-pink-400" />
-                  <Heart className="absolute -right-3 -top-3 h-6 w-6 fill-pink-400 text-pink-400" />
-                  <Heart className="absolute -bottom-3 -right-3 h-6 w-6 fill-pink-400 text-pink-400" />
+                  <Heart className="absolute -left-2 -top-2 h-4 w-4 fill-pink-400 text-pink-400 sm:-left-3 sm:-top-3 sm:h-6 sm:w-6" />
+                  <Heart className="absolute -bottom-2 -left-2 h-4 w-4 fill-pink-400 text-pink-400 sm:-bottom-3 sm:-left-3 sm:h-6 sm:w-6" />
+                  <Heart className="absolute -right-2 -top-2 h-4 w-4 fill-pink-400 text-pink-400 sm:-right-3 sm:-top-3 sm:h-6 sm:w-6" />
+                  <Heart className="absolute -bottom-2 -right-2 h-4 w-4 fill-pink-400 text-pink-400 sm:-bottom-3 sm:-right-3 sm:h-6 sm:w-6" />
 
                   <motion.div
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.6 }}
                   >
-                    <p className="mb-2 text-sm font-medium uppercase tracking-widest text-pink-400">
+                    <p className="mb-1 text-[10px] font-medium uppercase tracking-widest text-pink-400 sm:mb-2 sm:text-sm">
                       A Special Evening Awaits
                     </p>
-                    <h1 className="mb-2 text-4xl font-bold tracking-tight text-gray-900 dark:text-white md:text-6xl lg:text-7xl">
+                    <h1 className="mb-1 text-3xl font-bold tracking-tight text-gray-900 sm:mb-2 sm:text-4xl md:text-6xl lg:text-7xl dark:text-white">
                       Dear{" "}
                       <span className="bg-gradient-to-r from-pink-500 via-rose-500 to-red-500 bg-clip-text text-transparent">
                         Jodi
@@ -147,7 +150,7 @@ export function DinnerInvitation() {
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.8 }}
                   >
-                    <p className="mx-auto mt-6 max-w-lg text-lg text-gray-600 dark:text-gray-300 md:text-xl">
+                    <p className="mx-auto mt-3 max-w-lg text-sm text-gray-600 sm:mt-6 sm:text-lg md:text-xl dark:text-gray-300">
                       You are cordially invited to a dinner with me
                     </p>
                   </motion.div>
@@ -156,39 +159,39 @@ export function DinnerInvitation() {
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 1.0 }}
-                    className="mx-auto mt-8 max-w-md space-y-4"
+                    className="mx-auto mt-4 max-w-md space-y-2.5 sm:mt-8 sm:space-y-4"
                   >
-                    <div className="flex items-center justify-center gap-3 rounded-xl bg-pink-50/80 p-4 dark:bg-pink-950/30">
-                      <UtensilsCrossed className="h-6 w-6 text-pink-500" />
+                    <div className="flex items-center gap-2.5 rounded-xl bg-pink-50/80 p-3 sm:justify-center sm:gap-3 sm:p-4 dark:bg-pink-950/30">
+                      <UtensilsCrossed className="h-5 w-5 flex-shrink-0 text-pink-500 sm:h-6 sm:w-6" />
                       <div className="text-left">
-                        <p className="text-xs font-medium uppercase tracking-wider text-pink-400">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-pink-400 sm:text-xs">
                           Restaurant
                         </p>
-                        <p className="text-lg font-semibold text-gray-800 dark:text-white">
+                        <p className="text-base font-semibold text-gray-800 sm:text-lg dark:text-white">
                           K Flavors Buffet
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-center gap-3 rounded-xl bg-pink-50/80 p-4 dark:bg-pink-950/30">
-                      <MapPin className="h-6 w-6 text-pink-500" />
+                    <div className="flex items-center gap-2.5 rounded-xl bg-pink-50/80 p-3 sm:justify-center sm:gap-3 sm:p-4 dark:bg-pink-950/30">
+                      <MapPin className="h-5 w-5 flex-shrink-0 text-pink-500 sm:h-6 sm:w-6" />
                       <div className="text-left">
-                        <p className="text-xs font-medium uppercase tracking-wider text-pink-400">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-pink-400 sm:text-xs">
                           Location
                         </p>
-                        <p className="text-lg font-semibold text-gray-800 dark:text-white">
+                        <p className="text-base font-semibold text-gray-800 sm:text-lg dark:text-white">
                           Legarda, Baguio City
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-center gap-3 rounded-xl bg-pink-50/80 p-4 dark:bg-pink-950/30">
-                      <Calendar className="h-6 w-6 text-pink-500" />
+                    <div className="flex items-center gap-2.5 rounded-xl bg-pink-50/80 p-3 sm:justify-center sm:gap-3 sm:p-4 dark:bg-pink-950/30">
+                      <Calendar className="h-5 w-5 flex-shrink-0 text-pink-500 sm:h-6 sm:w-6" />
                       <div className="text-left">
-                        <p className="text-xs font-medium uppercase tracking-wider text-pink-400">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-pink-400 sm:text-xs">
                           When
                         </p>
-                        <p className="text-lg font-semibold text-gray-800 dark:text-white">
+                        <p className="text-base font-semibold text-gray-800 sm:text-lg dark:text-white">
                           Whenever you say yes ❤️
                         </p>
                       </div>
@@ -200,13 +203,13 @@ export function DinnerInvitation() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1.2 }}
-                    className="mt-6 flex items-center justify-center gap-1"
+                    className="mt-4 flex items-center justify-center gap-1 sm:mt-6"
                   >
                     <span className="relative flex h-3 w-3 items-center justify-center">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pink-500 opacity-75"></span>
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-pink-500"></span>
                     </span>
-                    <p className="text-xs text-pink-500 font-medium">Awaiting your response</p>
+                    <p className="text-[10px] font-medium text-pink-500 sm:text-xs">Awaiting your response</p>
                   </motion.div>
                 </div>
               </div>
@@ -216,19 +219,19 @@ export function DinnerInvitation() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.4 }}
-                className="mt-10 text-2xl font-semibold text-gray-800 dark:text-white md:text-3xl"
+                className="mt-6 text-lg font-semibold text-gray-800 sm:mt-10 sm:text-2xl md:text-3xl dark:text-white"
               >
                 Would you like to have dinner with me? 💕
               </motion.h2>
 
               {/* Buttons */}
               <motion.div
-                ref={containerRef}
+                ref={buttonAreaRef}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.6 }}
-                className="relative mt-8 flex items-center justify-center gap-6"
-                style={{ minHeight: "120px" }}
+                className="relative mx-auto mt-6 flex w-full max-w-sm items-center justify-center gap-4 sm:mt-8 sm:max-w-lg sm:gap-6"
+                style={{ minHeight: "100px" }}
               >
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button
@@ -236,7 +239,7 @@ export function DinnerInvitation() {
                     size="lg"
                     onClick={handleYes}
                     disabled={sending}
-                    className="bg-gradient-to-r from-pink-500 to-rose-500 px-10 py-6 text-lg font-semibold text-white shadow-lg shadow-pink-500/30 hover:from-pink-600 hover:to-rose-600 hover:shadow-xl hover:shadow-pink-500/40"
+                    className="bg-gradient-to-r from-pink-500 to-rose-500 px-6 py-5 text-sm font-semibold text-white shadow-lg shadow-pink-500/30 hover:from-pink-600 hover:to-rose-600 hover:shadow-xl hover:shadow-pink-500/40 sm:px-10 sm:py-6 sm:text-lg"
                   >
                     {sending ? (
                       <motion.span
@@ -248,7 +251,7 @@ export function DinnerInvitation() {
                       </motion.span>
                     ) : (
                       <>
-                        <Heart className="mr-2 h-5 w-5 fill-current" />
+                        <Heart className="mr-1.5 h-4 w-4 fill-current sm:mr-2 sm:h-5 sm:w-5" />
                         Yes, I&apos;d love to!
                       </>
                     )}
@@ -259,14 +262,21 @@ export function DinnerInvitation() {
                   animate={{ x: noPos.x, y: noPos.y }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   onHoverStart={dodgeNo}
-                  onTouchStart={dodgeNo}
+                  style={{ touchAction: "none" }}
                 >
                   <Button
                     variant="outline"
                     size="lg"
-                    className="border-gray-300 px-10 py-6 text-lg text-gray-400 dark:border-gray-700 dark:text-gray-500"
+                    className="border-gray-300 px-6 py-5 text-sm text-gray-400 sm:px-10 sm:py-6 sm:text-lg dark:border-gray-700 dark:text-gray-500"
                     onMouseEnter={dodgeNo}
-                    onClick={dodgeNo}
+                    onTouchStart={(e) => {
+                      e.preventDefault();
+                      dodgeNo();
+                    }}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      dodgeNo();
+                    }}
                   >
                     {noMessages[Math.min(noCount, noMessages.length - 1)]}
                   </Button>
@@ -277,11 +287,14 @@ export function DinnerInvitation() {
                 <motion.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="mt-4 text-sm text-pink-400"
+                  className="mt-3 text-xs text-pink-400 sm:mt-4 sm:text-sm"
                 >
                   Hint: The &quot;No&quot; button doesn&apos;t want to be clicked 😏
                 </motion.p>
               )}
+
+              {/* Bottom spacer for mobile scroll */}
+              <div className="h-8 sm:h-0" />
             </motion.div>
           </motion.div>
         ) : (
@@ -290,21 +303,21 @@ export function DinnerInvitation() {
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ type: "spring", stiffness: 100, damping: 15 }}
-            className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 text-center"
+            className="safe-h-screen relative z-10 flex flex-col items-center justify-center px-4 pb-safe-bottom pt-safe-top text-center"
           >
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
             >
-              <PartyPopper className="mx-auto h-20 w-20 text-pink-500" />
+              <PartyPopper className="mx-auto h-14 w-14 text-pink-500 sm:h-20 sm:w-20" />
             </motion.div>
 
             <motion.h1
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="mt-8 text-5xl font-bold md:text-7xl"
+              className="mt-6 text-4xl font-bold sm:mt-8 sm:text-5xl md:text-7xl"
             >
               <span className="bg-gradient-to-r from-pink-500 via-rose-500 to-red-500 bg-clip-text text-transparent">
                 Yay! 🎉
@@ -315,7 +328,7 @@ export function DinnerInvitation() {
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.7 }}
-              className="mt-6 max-w-md text-xl text-gray-600 dark:text-gray-300"
+              className="mt-4 max-w-sm text-base text-gray-600 sm:mt-6 sm:max-w-md sm:text-xl dark:text-gray-300"
             >
               Can&apos;t wait to see you at K Flavors Buffet, Jodi! It&apos;s going to be an amazing evening together! 💕
             </motion.p>
@@ -324,9 +337,9 @@ export function DinnerInvitation() {
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.9 }}
-              className="mt-8 rounded-2xl border border-pink-200/60 bg-white/80 p-8 shadow-xl backdrop-blur-sm dark:border-pink-800/40 dark:bg-gray-950/80"
+              className="mx-4 mt-6 rounded-2xl border border-pink-200/60 bg-white/80 p-5 shadow-xl backdrop-blur-sm sm:mt-8 sm:p-8 dark:border-pink-800/40 dark:bg-gray-950/80"
             >
-              <p className="text-lg font-semibold text-gray-800 dark:text-white">
+              <p className="text-base font-semibold text-gray-800 sm:text-lg dark:text-white">
                 📍 K Flavors Buffet, Legarda, Baguio City
               </p>
               <p className="mt-2 text-pink-500">See you soon! ❤️</p>
@@ -344,8 +357,8 @@ export function DinnerInvitation() {
                   scale: 0,
                 }}
                 animate={{
-                  x: (Math.random() - 0.5) * 400,
-                  y: -Math.random() * 500 - 100,
+                  x: (Math.random() - 0.5) * Math.min(400, window?.innerWidth * 0.8 || 300),
+                  y: -Math.random() * 300 - 50,
                   opacity: [0, 1, 0],
                   scale: [0, 1.5, 0],
                 }}
@@ -356,7 +369,7 @@ export function DinnerInvitation() {
                   repeatDelay: Math.random() * 3,
                 }}
               >
-                <Heart className="h-6 w-6 fill-current" />
+                <Heart className="h-5 w-5 fill-current sm:h-6 sm:w-6" />
               </motion.div>
             ))}
           </motion.div>
