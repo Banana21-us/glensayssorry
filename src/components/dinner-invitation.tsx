@@ -230,36 +230,42 @@ export function DinnerInvitation() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.6 }}
-                className="relative mx-auto mt-6 flex w-full max-w-sm items-center justify-center gap-4 sm:mt-8 sm:max-w-lg sm:gap-6"
-                style={{ minHeight: "100px" }}
+                className="relative mx-auto mt-6 w-full overflow-hidden sm:mt-8"
+                style={{ height: "160px" }}
               >
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button
-                    variant="default"
-                    size="lg"
-                    onClick={handleYes}
-                    disabled={sending}
-                    className="bg-gradient-to-r from-pink-500 to-rose-500 px-6 py-5 text-sm font-semibold text-white shadow-lg shadow-pink-500/30 hover:from-pink-600 hover:to-rose-600 hover:shadow-xl hover:shadow-pink-500/40 sm:px-10 sm:py-6 sm:text-lg"
-                  >
-                    {sending ? (
-                      <motion.span
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                        className="inline-block"
-                      >
-                        💕
-                      </motion.span>
-                    ) : (
-                      <>
-                        <Heart className="mr-1.5 h-4 w-4 fill-current sm:mr-2 sm:h-5 sm:w-5" />
-                        Yes, I&apos;d love to!
-                      </>
-                    )}
-                  </Button>
-                </motion.div>
+                {/* Yes button - centered left */}
+                <div className="absolute left-1/2 top-1/2 -translate-y-1/2" style={{ transform: "translate(-110%, -50%)" }}>
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <Button
+                      variant="default"
+                      size="lg"
+                      onClick={handleYes}
+                      disabled={sending}
+                      className="bg-gradient-to-r from-pink-500 to-rose-500 px-6 py-5 text-sm font-semibold text-white shadow-lg shadow-pink-500/30 hover:from-pink-600 hover:to-rose-600 hover:shadow-xl hover:shadow-pink-500/40 sm:px-10 sm:py-6 sm:text-lg"
+                    >
+                      {sending ? (
+                        <motion.span
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                          className="inline-block"
+                        >
+                          💕
+                        </motion.span>
+                      ) : (
+                        <>
+                          <Heart className="mr-1.5 h-4 w-4 fill-current sm:mr-2 sm:h-5 sm:w-5" />
+                          Yes, I&apos;d love to!
+                        </>
+                      )}
+                    </Button>
+                  </motion.div>
+                </div>
 
+                {/* No button - absolute positioned, moves within container */}
                 <motion.div
-                  animate={{ x: noPos.x, y: noPos.y }}
+                  className="absolute left-1/2 top-1/2"
+                  initial={{ x: "10%", y: "-50%" }}
+                  animate={{ x: noPos.x + 10, y: noPos.y - 20 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   onHoverStart={dodgeNo}
                   style={{ touchAction: "none" }}
