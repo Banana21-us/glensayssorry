@@ -1,13 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #fdf2f8;
   --foreground: #171717;
+  --primary: #ec4899;
+  --primary-foreground: #ffffff;
+  --secondary: #fce7f3;
+  --secondary-foreground: #831843;
+  --accent: #fbcfe8;
+  --accent-foreground: #9d174d;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --ring: #ec4899;
+  --input: #e5e7eb;
+  --border: #fecdd3;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -16,6 +42,19 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --primary: #f472b6;
+    --primary-foreground: #ffffff;
+    --secondary: #1c1917;
+    --secondary-foreground: #fda4af;
+    --accent: #292524;
+    --accent-foreground: #fda4af;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --ring: #f472b6;
+    --input: #374151;
+    --border: #4c1d95;
+    --popover: #0a0a0a;
+    --popover-foreground: #ededed;
   }
 }
 
@@ -23,4 +62,13 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out forwards;
 }
